@@ -3,85 +3,91 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090014">
 <title>For my Loly ♥</title>
 <style>
-:root{--glow:#d9a5ff;--pink:#f0caff;--violet:#a855f7;--deep:#05000c}
 *{box-sizing:border-box}
-html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--deep);color:#fff;font-family:Georgia,"Times New Roman",serif}
-body{position:relative;background:radial-gradient(ellipse at 50% 70%,#210b38 0%,#090013 48%,#020006 100%)}
-#sky{position:absolute;inset:0;width:100%;height:100%}
-.scene{position:relative;width:100%;height:100%;min-height:100svh;overflow:hidden}
-.code{position:absolute;left:4%;top:7%;width:30%;font:clamp(8px,1.35vw,13px)/1.8 ui-monospace,monospace;color:#d9b8f5;opacity:.78;white-space:pre-wrap;text-shadow:0 0 8px #b85cff;z-index:2}
-.code .muted{color:#8f65b0}.code .pink{color:#f4caff}
-.tree-wrap{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);width:min(65vw,390px);height:min(75vh,690px);display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 0 18px #b65bff)}
-.tree{position:relative;width:100%;height:100%}
-.tree:before{content:"";position:absolute;left:50%;bottom:8%;transform:translateX(-50%);width:3px;height:7%;background:linear-gradient(#cda5ff,#7441a5);box-shadow:0 0 14px #c88aff}
-.tier{position:absolute;left:50%;transform:translateX(-50%);height:0;width:0;border-left:var(--w) solid transparent;border-right:var(--w) solid transparent;border-bottom:var(--h) solid rgba(208,151,255,.14);filter:drop-shadow(0 0 9px #c06cff)}
-.t1{--w:8%;--h:16%;bottom:67%}.t2{--w:15%;--h:22%;bottom:49%}.t3{--w:23%;--h:27%;bottom:28%}.t4{--w:32%;--h:31%;bottom:7%}
-.tree-light{position:absolute;left:50%;bottom:8%;width:2px;height:78%;transform:translateX(-50%);background:linear-gradient(to top,transparent,#e9c8ff 20%,#fff 50%,transparent);filter:blur(1px);opacity:.55}
-.spiral{position:absolute;left:50%;bottom:9%;width:74%;height:76%;transform:translateX(-50%);border-right:3px solid #f1d4ff;border-radius:50%;filter:drop-shadow(0 0 5px #e6baff) drop-shadow(0 0 12px #a855f7);clip-path:polygon(48% 0,100% 0,100% 100%,0 100%,0 0)}
-.spiral:after{content:"";position:absolute;inset:0;border-right:2px solid #fff;border-radius:50%;transform:rotate(-5deg);opacity:.7}
-.star{position:absolute;left:50%;top:2%;transform:translateX(-50%);font-size:clamp(25px,6vw,48px);color:#ffe8ff;text-shadow:0 0 8px #fff,0 0 20px #d18aff,0 0 35px #a855f7;animation:pulse 1.8s infinite alternate}
-.ground{position:absolute;bottom:6%;left:50%;transform:translateX(-50%);width:90%;height:10%;background:radial-gradient(ellipse,#d8a5ff55 0%,#9d4edd22 35%,transparent 70%);filter:blur(8px)}
-.gift{position:absolute;bottom:4%;left:50%;transform:translateX(-50%);font-size:clamp(18px,4vw,30px);filter:drop-shadow(0 0 10px #d9a5ff)}
-.message{position:absolute;right:4%;top:29%;width:29%;text-align:center;z-index:3;color:#fceeff;text-shadow:0 0 10px #b967ff,0 0 24px #8b35c5;opacity:0;animation:appear 2s 5s forwards}
-.message h1{font-size:clamp(18px,3vw,34px);font-weight:normal;font-style:italic;line-height:1.2;margin:0 0 12px}
-.message p{font-size:clamp(10px,1.45vw,16px);line-height:1.8;margin:0;white-space:pre-line}
-.signature{font-style:italic;font-size:clamp(14px,2vw,22px);margin-top:14px}
-@keyframes pulse{from{transform:translateX(-50%) scale(.9);opacity:.8}to{transform:translateX(-50%) scale(1.12);opacity:1}}
-@keyframes appear{to{opacity:1}}
-@media(max-width:600px){
- .code{left:4%;top:4%;width:36%;font-size:8px;line-height:1.6}
- .tree-wrap{top:48%;width:86vw;height:66vh}
- .message{right:4%;top:24%;width:35%}
- .message h1{font-size:19px}.message p{font-size:10px;line-height:1.65}
- .signature{font-size:14px}
-}
-@media(max-height:650px){.tree-wrap{height:68vh}.message{top:23%}}
+html,body{margin:0;min-height:100%;background:#07000f;color:#fff}
+body{font-family:Georgia,"Times New Roman",serif;background:radial-gradient(ellipse at 50% 43%,#281044 0%,#10051d 42%,#050009 100%);overflow-x:hidden}
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.page{position:relative;z-index:1;min-height:100svh;display:flex;flex-direction:column;align-items:center;padding:26px 18px 34px;text-align:center}
+.heading{font-size:clamp(25px,6vw,38px);font-weight:normal;font-style:italic;color:#fff0ff;text-shadow:0 0 10px #e2a8ff,0 0 25px #a855f7;margin:5px 0 2px}
+.subheading{font-size:14px;color:#dcb9f5;letter-spacing:2px;margin:0 0 4px}
+.tree-box{width:min(88vw,430px);height:clamp(390px,58vh,570px);position:relative;display:flex;justify-content:center;align-items:center;filter:drop-shadow(0 0 14px #b65bff)}
+.tree-svg{width:100%;height:100%;overflow:visible}
+.tree-fill{fill:#210b35;stroke:#d9a2ff;stroke-width:2.4;stroke-linejoin:round;filter:url(#glow)}
+.branch{fill:none;stroke:#d9a2ff;stroke-width:5;stroke-linecap:round;filter:url(#glow)}
+.garland{fill:none;stroke:#f2d5ff;stroke-width:3.2;stroke-linecap:round;filter:url(#glow);stroke-dasharray:8 5}
+.trunk{fill:#bd82e8;filter:url(#glow)}
+.bulb{stroke:#fff;stroke-width:1;filter:url(#glow);animation:twinkle 1.4s infinite alternate}
+.star{fill:#fff0a8;stroke:#fff;stroke-width:1;filter:url(#goldglow);transform-origin:200px 24px;animation:starPulse 1.8s infinite alternate}
+.message{width:min(100%,560px);margin:2px auto 0;padding:18px 18px 20px;border:1px solid #bd7cf477;border-radius:22px;background:linear-gradient(145deg,#260e3d99,#10051dcc);box-shadow:0 0 24px #a855f733,inset 0 0 20px #c084fc12;color:#fff0ff;text-shadow:0 0 8px #a855f755;line-height:1.9;font-size:clamp(15px,3.8vw,18px)}
+.message p{margin:0 0 13px}
+.message p:last-child{margin-bottom:0}
+.signature{font-size:clamp(18px,4.5vw,23px);font-style:italic;color:#f6d8ff;text-shadow:0 0 12px #d38bff;margin-top:8px}
+.heart{position:absolute;color:#f8dfff;text-shadow:0 0 12px #d58cff;animation:float 4s ease-in-out infinite}
+.h1{left:8%;top:20%;font-size:20px}.h2{right:8%;top:42%;font-size:15px;animation-delay:1s}.h3{left:12%;top:68%;font-size:13px;animation-delay:2s}
+@keyframes twinkle{from{opacity:.55}to{opacity:1}}
+@keyframes starPulse{from{transform:scale(.9)}to{transform:scale(1.12)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-13px)}}
+@media(min-width:850px){.page{padding-top:22px}.tree-box{height:470px}.message{margin-top:0}}
+@media(max-height:720px) and (min-width:600px){.tree-box{height:390px}}
 </style>
 </head>
 <body>
 <canvas id="sky"></canvas>
-<main class="scene">
-<div class="code" id="code"><span class="muted">// Christmas Eve</span>
-const love = "Loly";
-const magic = true;
+<main class="page">
+  <h1 class="heading">For my Loly♥️🫶</h1>
+  <div class="subheading">MERRY CHRISTMAS ✨</div>
 
-<span class="pink">function</span> makeChristmasSpecial() {
-  const heart = "♥️";
-  const wish = "Merry Christmas";
-  return love + heart + wish;
-}
+  <div class="tree-box" aria-label="Purple glowing Christmas tree">
+    <span class="heart h1">♥</span><span class="heart h2">♥</span><span class="heart h3">♥</span>
+    <svg class="tree-svg" viewBox="0 0 400 520" role="img" aria-label="A glowing purple Christmas tree">
+      <defs>
+        <filter id="glow" x="-80%" y="-80%" width="260%" height="260%">
+          <feGaussianBlur stdDeviation="5" result="blur"/>
+          <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+        <filter id="goldglow" x="-100%" y="-100%" width="300%" height="300%">
+          <feGaussianBlur stdDeviation="5" result="blur"/>
+          <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+        <radialGradient id="treeGradient" cx="50%" cy="35%" r="70%">
+          <stop offset="0" stop-color="#6e3296"/><stop offset="1" stop-color="#170725"/>
+        </radialGradient>
+      </defs>
+      <path d="M200 45 L151 145 L174 145 L119 245 L151 245 L82 365 L318 365 L249 245 L281 245 L226 145 L249 145 Z" fill="url(#treeGradient)" stroke="#d7a0ff" stroke-width="2.5" filter="url(#glow)"/>
+      <path class="branch" d="M151 145 Q200 165 249 145 M119 245 Q200 270 281 245 M82 365 Q200 397 318 365"/>
+      <path class="garland" d="M173 113 Q235 130 158 178 Q105 205 177 230 Q278 255 214 295 Q145 330 200 358"/>
+      <path class="garland" d="M225 113 Q165 138 242 181 Q294 212 222 238 Q128 270 188 306 Q255 340 200 358" opacity=".8"/>
+      <path class="trunk" d="M184 365 H216 V425 H184 Z"/>
+      <path class="star" d="M200 8 L207 24 L225 25 L211 37 L215 55 L200 45 L185 55 L189 37 L175 25 L193 24 Z"/>
+      <g>
+        <circle class="bulb" cx="190" cy="104" r="5" fill="#ffe6ff"/><circle class="bulb" cx="220" cy="155" r="5" fill="#dca2ff"/>
+        <circle class="bulb" cx="158" cy="190" r="5" fill="#fff0b8"/><circle class="bulb" cx="247" cy="215" r="5" fill="#ffe6ff"/>
+        <circle class="bulb" cx="180" cy="250" r="5" fill="#dca2ff"/><circle class="bulb" cx="132" cy="285" r="5" fill="#fff0b8"/>
+        <circle class="bulb" cx="267" cy="300" r="5" fill="#ffe6ff"/><circle class="bulb" cx="205" cy="330" r="5" fill="#dca2ff"/>
+        <circle class="bulb" cx="230" cy="375" r="4" fill="#fff0b8"/><circle class="bulb" cx="160" cy="350" r="4" fill="#ffe6ff"/>
+      </g>
+      <ellipse cx="200" cy="432" rx="100" ry="15" fill="#b65bff" opacity=".22" filter="url(#glow)"/>
+      <text x="200" y="475" text-anchor="middle" font-size="35">🎁</text>
+    </svg>
+  </div>
 
-<span class="muted">// compiling a little surprise...</span>
-<span class="pink">await</span> createMagic();
-</div>
-<div class="tree-wrap">
- <div class="tree">
-  <div class="star">♡</div>
-  <div class="tree-light"></div>
-  <div class="tier t1"></div><div class="tier t2"></div><div class="tier t3"></div><div class="tier t4"></div>
-  <div class="spiral"></div><div class="ground"></div><div class="gift">🎁</div>
- </div>
-</div>
-<section class="message">
- <h1>For my Loly♥️🫶</h1>
- <p>Merry Christmas ya ro7 2alby ♥️♥️🫂
-
-كنا عيال عم بعد كده أصحاب بعد كده بيست بعد كده حبيبتي و عمري و كل حاجه ♥️♥️🫂
-
-انتي احلي و اجمل واحده و اطيب و احن واحده أنا شوفتها ف حياتي ♥️♥️♥️😘
-
-طول عمرك كنتي سند و ضهر ليا ♥️♥️🫂
-
-ربنا ما يحرمني منك ابدا و نفضل طول عمرنا بنحب بعض يا حبيبة قلبي ♥️♥️♥️♥️🫶</p>
- <div class="signature">Love u so much ya Loly ♥️♥️🫂</div>
-</section>
+  <section class="message">
+    <p>Merry Christmas ya ro7 2alby ♥️♥️🫂</p>
+    <p>كنا عيال عم بعد كده أصحاب بعد كده بيست بعد كده حبيبتي و عمري و كل حاجه ♥️♥️🫂</p>
+    <p>انتي احلي و اجمل واحده و اطيب و احن واحده أنا شوفتها ف حياتي ♥️♥️♥️😘</p>
+    <p>طول عمرك كنتي سند و ضهر ليا ♥️♥️🫂</p>
+    <p>ربنا ما يحرمني منك ابدا و نفضل طول عمرنا بنحب بعض يا حبيبة قلبي ♥️♥️♥️♥️🫶</p>
+    <div class="signature">Love u so much ya Loly ♥️♥️🫂</div>
+  </section>
 </main>
 <script>
-const c=document.getElementById('sky'),ctx=c.getContext('2d');let stars=[];
-function resize(){c.width=innerWidth*devicePixelRatio;c.height=innerHeight*devicePixelRatio;ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);stars=Array.from({length:Math.floor(innerWidth*innerHeight/1900)},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*1.5+.25,a:Math.random(),s:Math.random()*.018+.003}))}
-function draw(){ctx.clearRect(0,0,innerWidth,innerHeight);for(const p of stars){p.a+=p.s;if(p.a>1||p.a<0)p.s*=-1;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle=`rgba(235,205,255,${Math.max(.12,p.a)})`;ctx.shadowBlur=8;ctx.shadowColor='#b967ff';ctx.fill()}requestAnimationFrame(draw)}
-addEventListener('resize',resize);resize();draw();
+const canvas=document.getElementById('sky'),ctx=canvas.getContext('2d');let stars=[];
+function resize(){const d=window.devicePixelRatio||1;canvas.width=innerWidth*d;canvas.height=innerHeight*d;ctx.setTransform(d,0,0,d,0,0);stars=Array.from({length:Math.floor(innerWidth*innerHeight/1700)},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*1.5+.25,a:Math.random(),v:Math.random()*.012+.003}))}
+function animate(){ctx.clearRect(0,0,innerWidth,innerHeight);for(const s of stars){s.a+=s.v;if(s.a>1||s.a<0)s.v*=-1;ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fillStyle=`rgba(238,211,255,${Math.max(.15,s.a)})`;ctx.shadowBlur=9;ctx.shadowColor='#bd70ff';ctx.fill()}requestAnimationFrame(animate)}
+addEventListener('resize',resize);resize();animate();
 </script>
-</body></html>
+</body>
+</html>
