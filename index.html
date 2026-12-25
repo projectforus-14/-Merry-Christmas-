@@ -1,517 +1,87 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>For my Loly — Merry Christmas</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;600&family=Great+Vibes&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --bg-dark: #090512;
-      --purple-core: #a855f7;
-      --purple-bright: #d8b4fe;
-      --purple-glow: rgba(168, 85, 247, 0.45);
-      --text-soft: #f3e8ff;
-      --text-muted: #c4b5fd;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html, body {
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
-      background: radial-gradient(circle at 55% 48%, #1b0b33 0%, #0d061a 55%, var(--bg-dark) 100%);
-      color: var(--text-soft);
-      font-family: "Alexandria", system-ui, sans-serif;
-    }
-
-    #scene {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
-
-    .layout {
-      position: relative;
-      z-index: 2;
-      width: 100%;
-      height: 100%;
-      display: grid;
-      grid-template-columns: minmax(260px, 380px) 1fr minmax(260px, 420px);
-      align-items: center;
-      gap: 24px;
-      padding: 32px;
-      pointer-events: none;
-    }
-
-    /* محرر الكود */
-    .editor {
-      direction: ltr;
-      text-align: left;
-      background: rgba(16, 7, 32, 0.55);
-      border: 1px solid rgba(192, 132, 252, 0.22);
-      border-radius: 16px;
-      backdrop-filter: blur(10px);
-      padding: 18px 20px;
-      box-shadow: 0 0 40px rgba(139, 92, 246, 0.16);
-      font-family: "JetBrains Mono", monospace;
-      font-size: 13px;
-      line-height: 1.7;
-      color: #e9d5ff;
-      max-height: 82vh;
-      overflow: hidden;
-    }
-
-    .editor-header {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      margin-bottom: 12px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid rgba(192, 132, 252, 0.16);
-      color: var(--text-muted);
-      font-size: 12px;
-    }
-
-    .dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-    }
-    .dot.a { background: #c084fc; }
-    .dot.b { background: #9333ea; }
-    .dot.c { background: #581c87; }
-
-    .code-line {
-      white-space: pre-wrap;
-      word-break: break-word;
-    }
-
-    .cursor {
-      display: inline-block;
-      width: 8px;
-      height: 1.1em;
-      background: var(--purple-bright);
-      vertical-align: text-bottom;
-      animation: blink 0.85s steps(1) infinite;
-      box-shadow: 0 0 10px var(--purple-core);
-    }
-
-    @keyframes blink {
-      50% { opacity: 0; }
-    }
-
-    /* كارت الرسالة على اليمين */
-    .card {
-      text-align: center;
-      padding: 24px 20px;
-      opacity: 0;
-      transform: translateY(16px);
-      transition: opacity 1.1s ease, transform 1.1s ease;
-    }
-
-    .card.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .title-en {
-      font-family: "Great Vibes", cursive;
-      font-size: clamp(36px, 4.2vw, 58px);
-      color: #f5d0fe;
-      text-shadow: 0 0 22px rgba(192, 132, 252, 0.85), 0 0 48px rgba(147, 51, 234, 0.55);
-      margin-bottom: 6px;
-      direction: ltr;
-    }
-
-    .subtitle-en {
-      font-size: 18px;
-      color: var(--purple-bright);
-      margin-bottom: 18px;
-      direction: ltr;
-      letter-spacing: 0.4px;
-    }
-
-    .message-lines {
-      display: flex;
-      flex-direction: column;
-      gap: 11px;
-      font-size: clamp(14px, 1.35vw, 18px);
-      line-height: 1.65;
-      color: var(--text-soft);
-      text-shadow: 0 0 16px rgba(168, 85, 247, 0.45);
-    }
-
-    .message-lines p {
-      opacity: 0;
-      transform: translateY(8px);
-      transition: opacity 0.7s ease, transform 0.7s ease;
-    }
-
-    .message-lines p.show {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .footer-love {
-      margin-top: 16px;
-      font-size: 19px;
-      font-weight: 600;
-      color: #f5d0fe;
-      direction: ltr;
-      text-shadow: 0 0 20px rgba(192, 132, 252, 0.9);
-    }
-
-    /* زر إعادة التشغيل */
-    .replay-btn {
-      position: fixed;
-      bottom: 20px;
-      left: 20px;
-      z-index: 5;
-      pointer-events: auto;
-      background: rgba(126, 34, 206, 0.35);
-      color: #f3e8ff;
-      border: 1px solid rgba(216, 180, 254, 0.45);
-      border-radius: 999px;
-      padding: 9px 18px;
-      font-family: inherit;
-      font-size: 13px;
-      cursor: pointer;
-      backdrop-filter: blur(8px);
-      transition: background 0.25s ease, transform 0.2s ease;
-    }
-
-    .replay-btn:hover {
-      background: rgba(147, 51, 234, 0.65);
-      transform: translateY(-1px);
-    }
-
-    @media (max-width: 980px) {
-      html, body {
-        overflow-y: auto;
-      }
-      .layout {
-        grid-template-columns: 1fr;
-        height: auto;
-        min-height: 100%;
-        padding-top: 24px;
-        padding-bottom: 76px;
-      }
-      .editor {
-        max-height: 240px;
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For my Loly ♥</title>
+<style>
+:root{--glow:#d9a5ff;--pink:#f0caff;--violet:#a855f7;--deep:#05000c}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--deep);color:#fff;font-family:Georgia,"Times New Roman",serif}
+body{position:relative;background:radial-gradient(ellipse at 50% 70%,#210b38 0%,#090013 48%,#020006 100%)}
+#sky{position:absolute;inset:0;width:100%;height:100%}
+.scene{position:relative;width:100%;height:100%;min-height:100svh;overflow:hidden}
+.code{position:absolute;left:4%;top:7%;width:30%;font:clamp(8px,1.35vw,13px)/1.8 ui-monospace,monospace;color:#d9b8f5;opacity:.78;white-space:pre-wrap;text-shadow:0 0 8px #b85cff;z-index:2}
+.code .muted{color:#8f65b0}.code .pink{color:#f4caff}
+.tree-wrap{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);width:min(65vw,390px);height:min(75vh,690px);display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 0 18px #b65bff)}
+.tree{position:relative;width:100%;height:100%}
+.tree:before{content:"";position:absolute;left:50%;bottom:8%;transform:translateX(-50%);width:3px;height:7%;background:linear-gradient(#cda5ff,#7441a5);box-shadow:0 0 14px #c88aff}
+.tier{position:absolute;left:50%;transform:translateX(-50%);height:0;width:0;border-left:var(--w) solid transparent;border-right:var(--w) solid transparent;border-bottom:var(--h) solid rgba(208,151,255,.14);filter:drop-shadow(0 0 9px #c06cff)}
+.t1{--w:8%;--h:16%;bottom:67%}.t2{--w:15%;--h:22%;bottom:49%}.t3{--w:23%;--h:27%;bottom:28%}.t4{--w:32%;--h:31%;bottom:7%}
+.tree-light{position:absolute;left:50%;bottom:8%;width:2px;height:78%;transform:translateX(-50%);background:linear-gradient(to top,transparent,#e9c8ff 20%,#fff 50%,transparent);filter:blur(1px);opacity:.55}
+.spiral{position:absolute;left:50%;bottom:9%;width:74%;height:76%;transform:translateX(-50%);border-right:3px solid #f1d4ff;border-radius:50%;filter:drop-shadow(0 0 5px #e6baff) drop-shadow(0 0 12px #a855f7);clip-path:polygon(48% 0,100% 0,100% 100%,0 100%,0 0)}
+.spiral:after{content:"";position:absolute;inset:0;border-right:2px solid #fff;border-radius:50%;transform:rotate(-5deg);opacity:.7}
+.star{position:absolute;left:50%;top:2%;transform:translateX(-50%);font-size:clamp(25px,6vw,48px);color:#ffe8ff;text-shadow:0 0 8px #fff,0 0 20px #d18aff,0 0 35px #a855f7;animation:pulse 1.8s infinite alternate}
+.ground{position:absolute;bottom:6%;left:50%;transform:translateX(-50%);width:90%;height:10%;background:radial-gradient(ellipse,#d8a5ff55 0%,#9d4edd22 35%,transparent 70%);filter:blur(8px)}
+.gift{position:absolute;bottom:4%;left:50%;transform:translateX(-50%);font-size:clamp(18px,4vw,30px);filter:drop-shadow(0 0 10px #d9a5ff)}
+.message{position:absolute;right:4%;top:29%;width:29%;text-align:center;z-index:3;color:#fceeff;text-shadow:0 0 10px #b967ff,0 0 24px #8b35c5;opacity:0;animation:appear 2s 5s forwards}
+.message h1{font-size:clamp(18px,3vw,34px);font-weight:normal;font-style:italic;line-height:1.2;margin:0 0 12px}
+.message p{font-size:clamp(10px,1.45vw,16px);line-height:1.8;margin:0;white-space:pre-line}
+.signature{font-style:italic;font-size:clamp(14px,2vw,22px);margin-top:14px}
+@keyframes pulse{from{transform:translateX(-50%) scale(.9);opacity:.8}to{transform:translateX(-50%) scale(1.12);opacity:1}}
+@keyframes appear{to{opacity:1}}
+@media(max-width:600px){
+ .code{left:4%;top:4%;width:36%;font-size:8px;line-height:1.6}
+ .tree-wrap{top:48%;width:86vw;height:66vh}
+ .message{right:4%;top:24%;width:35%}
+ .message h1{font-size:19px}.message p{font-size:10px;line-height:1.65}
+ .signature{font-size:14px}
+}
+@media(max-height:650px){.tree-wrap{height:68vh}.message{top:23%}}
+</style>
 </head>
 <body>
-  <canvas id="scene"></canvas>
+<canvas id="sky"></canvas>
+<main class="scene">
+<div class="code" id="code"><span class="muted">// Christmas Eve</span>
+const love = "Loly";
+const magic = true;
 
-  <main class="layout">
-    <section class="editor" aria-label="Code animation">
-      <div class="editor-header">
-        <span class="dot a"></span>
-        <span class="dot b"></span>
-        <span class="dot c"></span>
-        <span>loly.js</span>
-      </div>
-      <div id="codeOutput" class="code-line"></div><span class="cursor"></span>
-    </section>
+<span class="pink">function</span> makeChristmasSpecial() {
+  const heart = "♥️";
+  const wish = "Merry Christmas";
+  return love + heart + wish;
+}
 
-    <div aria-hidden="true"></div>
+<span class="muted">// compiling a little surprise...</span>
+<span class="pink">await</span> createMagic();
+</div>
+<div class="tree-wrap">
+ <div class="tree">
+  <div class="star">♡</div>
+  <div class="tree-light"></div>
+  <div class="tier t1"></div><div class="tier t2"></div><div class="tier t3"></div><div class="tier t4"></div>
+  <div class="spiral"></div><div class="ground"></div><div class="gift">🎁</div>
+ </div>
+</div>
+<section class="message">
+ <h1>For my Loly♥️🫶</h1>
+ <p>Merry Christmas ya ro7 2alby ♥️♥️🫂
 
-    <section class="card" id="greetingCard">
-      <div class="title-en">For my Loly ♥️🫶</div>
-      <div class="subtitle-en">Merry Christmas ya ro7 2alby ♥️♥️🫂</div>
+كنا عيال عم بعد كده أصحاب بعد كده بيست بعد كده حبيبتي و عمري و كل حاجه ♥️♥️🫂
 
-      <div class="message-lines" id="msgLines">
-        <p>كنا عيال عم بعد كده أصحاب بعد كده بيست بعد كده حبيبتي و عمري و كل حاجه ♥️♥️🫂</p>
-        <p>انتي احلي و اجمل واحده و اطيب و احن واحده أنا شوفتها ف حياتي ♥️♥️♥️😘</p>
-        <p>طول عمرك كنتي سند و ضهر ليا ♥️♥️🫂</p>
-        <p>ربنا ما يحرمني منك ابدا و نفضل طول عمرنا بنحب بعض يا حبيبة قلبي ♥️♥️♥️♥️🫶</p>
-      </div>
+انتي احلي و اجمل واحده و اطيب و احن واحده أنا شوفتها ف حياتي ♥️♥️♥️😘
 
-      <div class="footer-love">Love u so much ya Loly ♥️♥️🫂</div>
-    </section>
-  </main>
+طول عمرك كنتي سند و ضهر ليا ♥️♥️🫂
 
-  <button class="replay-btn" id="replayBtn" type="button">إعادة العرض ↻</button>
-
-  <script>
-    const canvas = document.getElementById("scene");
-    const ctx = canvas.getContext("2d");
-
-    const codeLines = [
-      "// Purple Christmas for Loly",
-      "const tree = new PurplePine();",
-      "const gift = openBox('Loly');",
-      "await gift.burstLight();",
-      "const dust = createAura('#c084fc');",
-      "await dust.gather();",
-      "tree.formFrom(dust);",
-      "await ribbon.spiral('violet');",
-      "tree.tip = heartGlow(dust);",
-      'sendLove("For my Loly");'
-    ];
-
-    const codeOutput = document.getElementById("codeOutput");
-    const greetingCard = document.getElementById("greetingCard");
-    const msgParagraphs = Array.from(document.querySelectorAll("#msgLines p"));
-    const replayBtn = document.getElementById("replayBtn");
-
-    let width = 0, height = 0, dpr = 1;
-    let particles = [];
-    let bgStars = [];
-    let startTime = performance.now();
-    let timeouts = [];
-
-    function resize() {
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
-      width = window.innerWidth;
-      height = window.innerHeight;
-      canvas.width = width * dpr;
-      canvas.height = height * dpr;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      initBackgroundStars();
-      buildTreeParticles();
-    }
-
-    function initBackgroundStars() {
-      bgStars = Array.from({ length: 140 }, () => ({
-        x: Math.random() * width,
-        y: Math.random() * height,
-        r: Math.random() * 1.6 + 0.3,
-        phase: Math.random() * Math.PI * 2,
-        speed: 0.008 + Math.random() * 0.018
-      }));
-    }
-
-    function getTreeCenter() {
-      const isMobile = width <= 980;
-      return {
-        x: isMobile ? width * 0.5 : width * 0.54,
-        y: isMobile ? height * 0.56 : height * 0.54,
-        h: Math.min(height * 0.56, 460),
-        baseW: Math.min(width * 0.24, 230)
-      };
-    }
-
-    function buildTreeParticles() {
-      const { x: cx, y: cy, h, baseW } = getTreeCenter();
-      const topY = cy - h * 0.48;
-      const botY = cy + h * 0.44;
-      particles = [];
-
-      // جسيمات الشجرة
-      const treeCount = 1350;
-      for (let i = 0; i < treeCount; i++) {
-        const t = Math.pow(Math.random(), 0.85);
-        const targetY = topY + t * (botY - topY);
-        const maxRadius = (t * baseW * 0.52) * (0.85 + 0.15 * Math.sin(t * 28));
-        const angle = Math.random() * Math.PI * 2;
-        const radius = Math.sqrt(Math.random()) * maxRadius;
-        const targetX = cx + Math.cos(angle) * radius;
-
-        const hue = 265 + Math.random() * 35; // بنفسجي إلى أرجواني فاتح
-        const light = 58 + Math.random() * 32;
-
-        particles.push({
-          kind: "tree",
-          x: cx + (Math.random() - 0.5) * 90,
-          y: cy + 40 + (Math.random() - 0.5) * 50,
-          tx: targetX,
-          ty: targetY,
-          r: Math.random() * 2.1 + 0.6,
-          hue,
-          light,
-          phase: Math.random() * Math.PI * 2,
-          delay: 0.14 + t * 0.25
-        });
-      }
-
-      // شريط حلزوني بنفسجي لامع
-      const ribbonCount = 260;
-      for (let i = 0; i < ribbonCount; i++) {
-        const p = i / ribbonCount;
-        const angle = p * Math.PI * 7.5;
-        const radius = (p * baseW * 0.58) + 8;
-        const tx = cx + Math.cos(angle) * radius;
-        const ty = topY + p * (botY - topY);
-
-        particles.push({
-          kind: "ribbon",
-          x: cx,
-          y: cy,
-          tx,
-          ty,
-          r: 2.2,
-          hue: 288,
-          light: 82,
-          phase: p * Math.PI * 4,
-          delay: 0.35 + p * 0.22
-        });
-      }
-
-      // قلب مضيء في قمة الشجرة
-      const heartCount = 120;
-      const heartScale = Math.min(width, height) * 0.022;
-      for (let i = 0; i < heartCount; i++) {
-        const a = (i / heartCount) * Math.PI * 2;
-        const hx = 16 * Math.pow(Math.sin(a), 3);
-        const hy = -(13 * Math.cos(a) - 5 * Math.cos(2 * a) - 2 * Math.cos(3 * a) - Math.cos(4 * a));
-        particles.push({
-          kind: "heart",
-          x: cx,
-          y: topY,
-          tx: cx + hx * heartScale * 0.45,
-          ty: topY - 18 + hy * heartScale * 0.45,
-          r: 1.9,
-          hue: 300,
-          light: 84,
-          phase: a,
-          delay: 0.55
-        });
-      }
-    }
-
-    function drawGiftBox(cx, cy, openProgress) {
-      if (openProgress <= 0) return;
-      const alpha = Math.max(0, 1 - Math.max(0, (openProgress - 0.65) / 0.35));
-      if (alpha <= 0.01) return;
-
-      ctx.save();
-      ctx.globalAlpha = alpha;
-      const size = 46;
-      const lift = openProgress * 46;
-
-      // قاعدة الهدية
-      ctx.fillStyle = "#581c87";
-      ctx.strokeStyle = "#e9d5ff";
-      ctx.lineWidth = 1.5;
-      ctx.fillRect(cx - size / 2, cy - size / 2 + 12, size, size);
-      ctx.strokeRect(cx - size / 2, cy - size / 2 + 12, size, size);
-
-      // شريط عمودي
-      ctx.fillStyle = "#d8b4fe";
-      ctx.fillRect(cx - 5, cy - size / 2 + 12, 10, size);
-
-      // الغطاء المرتفع
-      ctx.save();
-      ctx.translate(cx, cy - size / 2 + 10 - lift);
-      ctx.rotate(-openProgress * 0.35);
-      ctx.fillStyle = "#7e22ce";
-      ctx.fillRect(-size / 2 - 4, -12, size + 8, 14);
-      ctx.strokeRect(-size / 2 - 4, -12, size + 8, 14);
-      ctx.restore();
-
-      ctx.restore();
-    }
-
-    function clearTimers() {
-      timeouts.forEach(clearTimeout);
-      timeouts = [];
-    }
-
-    function runSequence() {
-      clearTimers();
-      startTime = performance.now();
-      codeOutput.textContent = "";
-      greetingCard.classList.remove("visible");
-      msgParagraphs.forEach(p => p.classList.remove("show"));
-
-      // كتابة الكود سطرًا بسطر
-      let lineIdx = 0;
-      let charIdx = 0;
-
-      function typeStep() {
-        if (lineIdx >= codeLines.length) return;
-        const current = codeLines[lineIdx];
-        if (charIdx <= current.length) {
-          const doneLines = codeLines.slice(0, lineIdx).join("\n");
-          const prefix = doneLines ? doneLines + "\n" : "";
-          codeOutput.textContent = prefix + current.slice(0, charIdx);
-          charIdx++;
-          timeouts.push(setTimeout(typeStep, 32));
-        } else {
-          lineIdx++;
-          charIdx = 0;
-          timeouts.push(setTimeout(typeStep, 220));
-        }
-      }
-      typeStep();
-
-      // إظهار الكارت والرسائل بالتدريج
-      timeouts.push(setTimeout(() => {
-        greetingCard.classList.add("visible");
-        msgParagraphs.forEach((p, idx) => {
-          timeouts.push(setTimeout(() => p.classList.add("show"), idx * 650));
-        });
-      }, 4200));
-    }
-
-    function animate(now) {
-      const elapsed = (now - startTime) / 1000;
-      const cycleProgress = Math.min(elapsed / 8.5, 1);
-
-      ctx.clearRect(0, 0, width, height);
-
-      // نجوم الخلفية
-      for (const s of bgStars) {
-        s.phase += s.speed;
-        const a = 0.25 + 0.55 * (0.5 + 0.5 * Math.sin(s.phase));
-        ctx.fillStyle = `rgba(233, 213, 255, ${a})`;
-        ctx.beginPath();
-        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-        ctx.fill();
-      }
-
-      const { x: cx, y: cy } = getTreeCenter();
-
-      // توهج بنفسجي خلفي للشجرة
-      const glow = ctx.createRadialGradient(cx, cy, 15, cx, cy, Math.min(width, height) * 0.36);
-      glow.addColorStop(0, "rgba(168, 85, 247, 0.28)");
-      glow.addColorStop(0.6, "rgba(107, 33, 168, 0.10)");
-      glow.addColorStop(1, "rgba(9, 5, 18, 0)");
-      ctx.fillStyle = glow;
-      ctx.fillRect(0, 0, width, height);
-
-      // علبة الهدية في البداية
-      const giftProgress = Math.min(elapsed / 1.8, 1);
-      drawGiftBox(cx, cy + 120, giftProgress);
-
-      // الجسيمات
-      for (const pt of particles) {
-        const localT = Math.max(0, Math.min(1, (cycleProgress - pt.delay) / 0.42));
-        const eased = 1 - Math.pow(1 - localT, 3);
-
-        const sway = Math.sin(elapsed * 2.2 + pt.phase) * (pt.kind === "heart" ? 2.5 : 1.4);
-        const px = pt.x + (pt.tx - pt.x) * eased + sway;
-        const py = pt.y + (pt.ty - pt.y) * eased + Math.cos(elapsed * 1.8 + pt.phase) * 1.1;
-
-        const pulse = 0.65 + 0.35 * Math.sin(elapsed * 4 + pt.phase);
-        ctx.fillStyle = `hsla(${pt.hue}, 95%, ${pt.light}%, ${0.25 + 0.75 * eased * pulse})`;
-        ctx.beginPath();
-        ctx.arc(px, py, pt.r, 0, Math.PI * 2);
-        ctx.fill();
-      }
-
-      requestAnimationFrame(animate);
-    }
-
-    window.addEventListener("resize", resize);
-    replayBtn.addEventListener("click", runSequence);
-
-    resize();
-    runSequence();
-    requestAnimationFrame(animate);
-  </script>
-</body>
-</html>
+ربنا ما يحرمني منك ابدا و نفضل طول عمرنا بنحب بعض يا حبيبة قلبي ♥️♥️♥️♥️🫶</p>
+ <div class="signature">Love u so much ya Loly ♥️♥️🫂</div>
+</section>
+</main>
+<script>
+const c=document.getElementById('sky'),ctx=c.getContext('2d');let stars=[];
+function resize(){c.width=innerWidth*devicePixelRatio;c.height=innerHeight*devicePixelRatio;ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);stars=Array.from({length:Math.floor(innerWidth*innerHeight/1900)},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*1.5+.25,a:Math.random(),s:Math.random()*.018+.003}))}
+function draw(){ctx.clearRect(0,0,innerWidth,innerHeight);for(const p of stars){p.a+=p.s;if(p.a>1||p.a<0)p.s*=-1;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle=`rgba(235,205,255,${Math.max(.12,p.a)})`;ctx.shadowBlur=8;ctx.shadowColor='#b967ff';ctx.fill()}requestAnimationFrame(draw)}
+addEventListener('resize',resize);resize();draw();
+</script>
+</body></html>
