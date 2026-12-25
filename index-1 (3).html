@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>For my Loly ♥️</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;overflow:hidden;background:#07030f;color:#f1e6ff;font-family:Amiri,serif}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+#code{position:fixed;left:14px;top:calc(14px + env(safe-area-inset-top));font:11px/1.7 monospace;color:#b9a3d9;opacity:.75;white-space:pre;direction:ltr;pointer-events:none}
+#msg{position:fixed;right:3vw;top:0;bottom:0;width:40vw;display:flex;flex-direction:column;overflow-y:auto;text-align:center;padding:16px 4px}
+#in{margin:auto 0}
+.l{opacity:0;transform:translateY(8px);transition:1.2s;margin:.45em 0;font-size:clamp(15px,1.5vw,22px);line-height:1.7}
+.l.on{opacity:1;transform:none}
+h1,.s{font-family:'Great Vibes',cursive;font-weight:400;direction:ltr;text-shadow:0 0 18px #a855f7}
+h1{font-size:clamp(34px,4.6vw,70px)}
+.s{font-size:clamp(24px,2.6vw,38px)}
+#re{position:fixed;left:14px;bottom:calc(14px + env(safe-area-inset-bottom));background:none;border:1px solid #7c3aed;color:#d8b4fe;border-radius:20px;padding:4px 14px;font:14px Amiri,serif;display:none}
+@media (max-aspect-ratio:1/1){
+ #msg{left:0;right:0;width:auto;top:53%;padding:4px 18px calc(50px + env(safe-area-inset-bottom))}
+ #code{font-size:8px}
+ .l{font-size:16px;margin:.25em 0}h1{font-size:38px}.s{font-size:26px}
+}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="code"></div>
+<div id="msg"><div id="in" dir="rtl">
+<p class="l s">For my Loly♥️🫶</p>
+<h1 class="l">Merry Christmas <bdi dir="ltr">ya ro7 2alby ♥️♥️🫂</bdi></h1>
+<p class="l">كنا عيال عم بعد كده أصحاب بعد كده بيست بعد كده حبيبتي و عمري و كل حاجه ♥️♥️🫂</p>
+<p class="l">انتي احلي و اجمل واحده و اطيب و احن واحده أنا شوفتها ف حياتي ♥️♥️♥️😘</p>
+<p class="l">طول عمرك كنتي سند و ضهر ليا ♥️♥️🫂</p>
+<p class="l">ربنا ما يحرمني منك ابدا و نفضل طول عمرنا بنحب بعض يا حبيبة قلبي ♥️♥️♥️♥️🫶</p>
+<p class="l s">Love u so much ya Loly ♥️♥️🫂</p>
+</div></div>
+<button id="re">تاني ♥</button>
+<script>
+const c=document.getElementById('c'),x=c.getContext('2d'),msg=document.getElementById('msg'),code=document.getElementById('code'),re=document.getElementById('re');
+const lines=[...document.querySelectorAll('.l')];
+let W,H,cx,base,th,tall;
+function size(){
+ const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);
+ tall=W<=H;cx=W*(tall?.5:.38);base=H*(tall?.48:.86);th=tall?Math.min(H*.36,W*.85):Math.min(H*.68,W*.55);
+}
+addEventListener('resize',size);size();
+function sprite(col){const s=document.createElement('canvas');s.width=s.height=32;const g=s.getContext('2d'),r=g.createRadialGradient(16,16,0,16,16,16);r.addColorStop(0,'#fff');r.addColorStop(.2,col);r.addColorStop(1,'transparent');g.fillStyle=r;g.fillRect(0,0,32,32);return s}
+const S=[sprite('#d8b4fe'),sprite('#a855f7'),sprite('#7c3aed')];
+const R=Math.random,TAU=Math.PI*2;
+const P=Array.from({length:innerWidth<700?2200:3600},(_,i)=>{
+ const h=1-Math.sqrt(R()),tier=1-((h*7)%1)*.28;
+ return{h,r:(1-h)*.42*tier*(.45+.55*Math.sqrt(R())),a:R()*TAU,ra:.25+R()*.75,s:1.5+R()*3,c:i%3,d:R()};
+});
+const stars=Array.from({length:130},()=>[R(),R(),R()]);
+const clamp=v=>Math.max(0,Math.min(1,v)),ease=v=>(v=clamp(v))*v*(3-2*v),mix=(a,b,k)=>a+(b-a)*k;
+function dot(px,py,s,col,a){x.globalAlpha=a;x.drawImage(S[col],px-s,py-s,s*2,s*2)}
+function heart(px,py,r,a){
+ x.globalAlpha=a*.35;x.strokeStyle='#e9d5ff';x.lineWidth=2;
+ for(let i=0;i<90;i++){const t=i/90*TAU,k=r/16;const hx=16*Math.sin(t)**3,hy=-(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t));
+  dot(px+hx*k,py+hy*k,r*.3,0,a);dot(px+hx*k*R(),py+hy*k*R(),r*.2,1,a*.8)}
+}
+const src=`// Christmas Eve
+const tree = new Pine();
+
+const light = gift.open();
+await light.spiral();
+const dust = light.scatter();
+await dust.gather();
+
+tree.bloom(dust);
+
+await dust.trace(ribbon);
+tree.tip = heart(dust);
+write("Merry Christmas");
+send("Loly ♥");`;
+let t0=performance.now();
+re.onclick=()=>{t0=performance.now();lines.forEach(l=>l.classList.remove('on'));msg.scrollTop=0;re.style.display='none';shown=0};
+c.onclick=()=>{if(performance.now()-t0<1800)t0=performance.now()-1800};
+let shown=0;
+function frame(now){
+ const t=(now-t0)/1000;
+ x.globalCompositeOperation='source-over';x.globalAlpha=1;x.fillStyle='#07030f';x.fillRect(0,0,W,H);
+ x.globalCompositeOperation='lighter';
+ for(const[a,b,p] of stars)dot(a*W,(b*H+t*6*p)%H,1+p*2,2,.3+.3*Math.sin(t*2+p*9));
+ if(t<2.2){
+  const y=base-th*.45+Math.sin(t*4)*4,a=1-clamp((t-1.8)*2.5);
+  dot(cx,y,70,2,a*.5);x.globalAlpha=a;x.font='48px serif';x.textAlign='center';x.fillText('🎁',cx,y+16);
+ }
+ if(t>1.8){
+  const sc=ease((t-3.4)/1.4),ga=ease((t-5.4)/2.6),rot=t*.6;
+  for(const p of P){
+   // spiral of light
+   const u=clamp((t-1.8-p.d*.8)/1.2),sa=p.a*.15+u*10+t*3;
+   let px=cx+Math.cos(sa)*th*.12*u,py=base-th*.45-u*th*.35+(p.d-.5)*20;
+   // flat galaxy
+   const ga2=p.a+t*(1.6-p.ra),rr=th*.62*p.ra;
+   px=mix(px,cx+Math.cos(ga2)*rr,sc);py=mix(py,base-th*.3+Math.sin(ga2)*rr*.25+(p.d-.5)*14,sc);
+   // tree
+   const k=ease(ga*1.6-p.h*.6),an=p.a+rot,z=Math.sin(an);
+   px=mix(px,cx+Math.cos(an)*p.r*th,k);py=mix(py,base-p.h*th+z*p.r*th*.18,k);
+   const tw=.65+.35*Math.sin(t*3+p.d*40);
+   dot(px,py,p.s*(1+z*.25*k),p.c,clamp((t-1.8)*2)*tw*mix(.8,.55+z*.2,k));
+  }
+  // glowing floor
+  const fl=ease((t-6)/2);
+  for(let i=0;i<260;i++){const a=i*2.4+t*.3,r=th*.55*((i*.618)%1);dot(cx+Math.cos(a)*r,base+th*.02+Math.sin(a)*r*.14,2.5,1,fl*.5)}
+  // ribbon
+  const end=ease((t-8)/2.5);
+  for(let i=0;i<750*end;i++){const h=i/750*.93,an=h*TAU*5.5+rot,r=(1-h)*.46*th+3,z=Math.sin(an);
+   dot(cx+Math.cos(an)*r,base-h*th+z*r*.18,3+z,0,.45+z*.35)}
+  const ht=ease(t-10.3);if(ht)heart(cx,base-th*1.04,th*.045*ht*(1+.08*Math.sin(t*4)),ht);
+ }
+ code.textContent=src.slice(0,Math.floor(t*28));
+ if(tall)code.textContent=code.textContent.split('\n').slice(-4).join('\n');
+ const n=Math.min(lines.length,Math.max(0,Math.floor((t-11)/1.8)+1));
+ while(shown<n){const l=lines[shown++];l.classList.add('on');
+  msg.scrollTo({top:l.offsetTop+l.offsetHeight-msg.clientHeight+50,behavior:'smooth'})}
+ if(n===lines.length)re.style.display='block';
+ requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
